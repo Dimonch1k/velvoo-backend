@@ -1,0 +1,14 @@
+model SellerProfile {
+  id           String   @id @default(uuid())
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  user_id      String   @unique
+  store_name   String
+  company_name String
+  website_url  String?
+  no_website   Boolean  @default(false)
+  phone_number String
+  user         User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("seller_profiles")
+}

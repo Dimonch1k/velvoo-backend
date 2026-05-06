@@ -1,0 +1,20 @@
+model Conversation {
+  id              String           @id @default(uuid())
+  created_at      DateTime         @default(now())
+  updated_at      DateTime         @updatedAt
+  customer_id     String
+  seller_id       String?
+  admin_id        String?
+  type            ConversationType @default(SELLER_CUSTOMER)
+  last_message    String?
+  last_message_at DateTime?
+  admin           User?            @relation("AdminConversations", fields: [admin_id], references: [id], onDelete: Cascade)
+  customer        User             @relation("CustomerConversations", fields: [customer_id], references: [id], onDelete: Cascade)
+  seller          User?            @relation("SellerConversations", fields: [seller_id], references: [id], onDelete: Cascade)
+  messages        Message[]
+
+  @@index([customer_id])
+  @@index([seller_id])
+  @@index([admin_id])
+  @@map("conversations")
+}

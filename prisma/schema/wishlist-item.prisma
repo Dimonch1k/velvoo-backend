@@ -1,0 +1,11 @@
+model WishlistItem {
+  id          String   @id @default(uuid())
+  created_at  DateTime @default(now())
+  wishlist_id String
+  product_id  String
+  product     Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  wishlist    Wishlist @relation(fields: [wishlist_id], references: [id], onDelete: Cascade)
+
+  @@unique([wishlist_id, product_id])
+  @@map("wishlist_items")
+}

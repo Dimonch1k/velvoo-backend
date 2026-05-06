@@ -1,0 +1,27 @@
+model Product {
+  id               String                 @id @default(uuid())
+  created_at       DateTime               @default(now())
+  updated_at       DateTime               @updatedAt
+  title            String
+  description      String?
+  price            Float                  @default(0)
+  discounted_price Float?
+  quantity         Int                    @default(0)
+  rating           Float                  @default(0)
+  reviews_count    Int                    @default(0)
+  popularity_score Float                  @default(0)
+  seller_id        String
+  category_id      String?
+  is_available     Boolean                @default(true)
+  slug             String                 @unique
+  cart_items       CartItem[]
+  comments         Comment[]
+  order_items      OrderItem[]
+  images           ProductImage[]
+  specifications   ProductSpecification[]
+  category         Category?              @relation(fields: [category_id], references: [id])
+  seller           User                   @relation(fields: [seller_id], references: [id], onDelete: Cascade)
+  wishlist_items   WishlistItem[]
+
+  @@map("products")
+}

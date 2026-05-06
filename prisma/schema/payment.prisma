@@ -1,0 +1,13 @@
+model Payment {
+  id                  String        @id @default(uuid())
+  created_at          DateTime      @default(now())
+  provider            String
+  amount              Int
+  status              PaymentStatus @default(PENDING)
+  provider_payment_id String?
+  provider_payload    Json?
+  order_id            String        @unique
+  order               Order         @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}

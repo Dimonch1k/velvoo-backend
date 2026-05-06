@@ -1,0 +1,15 @@
+model Message {
+  id              String       @id @default(uuid())
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+  conversation_id String
+  sender_id       String
+  content         String
+  is_read         Boolean      @default(false)
+  conversation    Conversation @relation(fields: [conversation_id], references: [id], onDelete: Cascade)
+  sender          User         @relation(fields: [sender_id], references: [id], onDelete: Cascade)
+
+  @@index([conversation_id])
+  @@index([sender_id])
+  @@map("messages")
+}

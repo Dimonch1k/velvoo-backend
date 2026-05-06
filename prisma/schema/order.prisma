@@ -1,0 +1,27 @@
+model Order {
+  id           String      @id @default(uuid())
+  created_at   DateTime    @default(now())
+  updated_at   DateTime    @updatedAt
+  total_amount Int         @default(1)
+  status       OrderStatus @default(PENDING)
+  user_id      String
+  seller_id    String?
+
+  delivery_provider           DeliveryProvider?
+  delivery_city               String?
+  delivery_postal_code        String?
+  delivery_post_office_number String?
+
+  recipient_first_name String?
+  recipient_last_name  String?
+  recipient_phone      String?
+
+  payment_method  PaymentMethod?
+  payment_details Json?
+
+  items   OrderItem[]
+  user    User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  payment Payment?
+
+  @@map("orders")
+}

@@ -1,0 +1,13 @@
+model ProductSpecification {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  key        String
+  value      String
+  order      Int      @default(0)
+  product_id String
+  product    Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@index([product_id])
+  @@map("product_specifications")
+}

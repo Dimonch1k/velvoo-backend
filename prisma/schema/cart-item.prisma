@@ -1,0 +1,10 @@
+model CartItem {
+  id         String  @id @default(uuid())
+  quantity   Int     @default(1)
+  cart_id    String
+  product_id String
+  cart       Cart    @relation(fields: [cart_id], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@map("cart_items")
+}

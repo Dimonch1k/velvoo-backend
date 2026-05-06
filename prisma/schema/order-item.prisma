@@ -1,0 +1,11 @@
+model OrderItem {
+  id         String  @id @default(uuid())
+  quantity   Int     @default(1)
+  price      Int     @default(0)
+  order_id   String
+  product_id String
+  order      Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@map("order_items")
+}

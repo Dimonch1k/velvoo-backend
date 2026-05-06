@@ -1,0 +1,16 @@
+model Category {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  name String  @unique
+  slug String  @unique
+
+  parent_id String?
+  parent    Category?  @relation("CategoryTree", fields: [parent_id], references: [id])
+  children  Category[] @relation("CategoryTree")
+
+  products Product[]
+
+  @@map("categories")
+}

@@ -1,0 +1,30 @@
+model User {
+  id                     String            @id @default(uuid())
+  created_at             DateTime          @default(now())
+  updated_at             DateTime          @updatedAt
+  first_name             String
+  last_name              String
+  email                  String            @unique
+  phone_number           String?
+  password               String?
+  role                   Role              @default(CUSTOMER)
+  avatar_url             String?
+  password_reset_token   String?           @unique
+  password_reset_expires DateTime?
+  google_id              String?           @unique
+  deleted_at             DateTime?
+  is_deleted             Boolean           @default(false)
+  cart                   Cart?
+  comment_reactions      CommentReaction[]
+  comments               Comment[]
+  admin_conversations    Conversation[]    @relation("AdminConversations")
+  customer_conversations Conversation[]    @relation("CustomerConversations")
+  seller_conversations   Conversation[]    @relation("SellerConversations")
+  sent_messages          Message[]
+  orders                 Order[]
+  products               Product[]
+  seller_profile         SellerProfile?
+  wishlists              Wishlist[]
+
+  @@map("users")
+}

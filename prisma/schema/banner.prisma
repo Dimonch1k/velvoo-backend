@@ -1,0 +1,11 @@
+model Banner {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  image_url  String
+  image_key  String
+  order      Int      @default(0)
+
+  @@unique([order])
+  @@map("banners")
+}

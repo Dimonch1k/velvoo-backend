@@ -1,0 +1,41 @@
+model Comment {
+  id         String            @id @default(uuid())
+  created_at DateTime          @default(now())
+  updated_at DateTime          @updatedAt
+  content    String
+  rating     Int               @default(0)
+  user_id    String
+  product_id String
+  parent_id  String?
+  images     CommentImage[]
+  reactions  CommentReaction[]
+  parent     Comment?          @relation("CommentReplies", fields: [parent_id], references: [id], onDelete: Cascade)
+  replies    Comment[]         @relation("CommentReplies")
+  product    Product           @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  user       User              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("comments")
+}
+
+model CommentImage {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  url        String
+  comment_id String
+  comment    Comment  @relation(fields: [comment_id], references: [id], onDelete: Cascade)
+
+  @@map("comment_images")
+}
+
+model CommentReaction {
+  id         String              @id @default(uuid())
+  created_at DateTime            @default(now())
+  type       CommentReactionType
+  user_id    String
+  comment_id String
+  comment    Comment             @relation(fields: [comment_id], references: [id], onDelete: Cascade)
+  user       User                @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, comment_id])
+  @@map("comment_reactions")
+}
